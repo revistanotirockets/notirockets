@@ -13,7 +13,7 @@ import NotaEditor from './NotaEditor';
 export default function PanelColaborador() {
   const [nota, setNota] = useState({ 
     titulo: '', extracto: '', categoria: 'Noticias (Música)', contenido: '', 
-    autor: '', imagen: '', spotifyLink: '', galeria: [], fechaPublicacion: '' 
+    autor: '', fotografo: [], imagen: '', spotifyLink: '', youtubeLink: '', galeria: [], fechaPublicacion: '' 
   });
   const [mensaje, setMensaje] = useState({ tipo: '', texto: '' });
   const router = useRouter();
