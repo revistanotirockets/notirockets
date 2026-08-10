@@ -4,9 +4,12 @@ const ArticuloBody = ({ extracto, descripcion }) => {
   const limpiarHTML = (html = "") => {
     return html
       .replace(/&nbsp;/g, " ")
+      .replace(/<p><\/p>/gi, "")
+      // NUEVO: Destruye cualquier "color: negro" o "fondo blanco" pegado por accidente de Word/Webs
+      .replace(/(color|background-color|background)\s*:\s*[^;"]+;?/gi, "")
+      // Quitar etiquetas span vacías que ensucian el código
       .replace(/<span>/gi, "")
-      .replace(/<\/span>/gi, "")
-      .replace(/<p><\/p>/gi, "");
+      .replace(/<\/span>/gi, "");
   };
 
   const descripcionLimpia = limpiarHTML(descripcion);
