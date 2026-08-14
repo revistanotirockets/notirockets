@@ -51,16 +51,18 @@ export default function NotaEditor({ nota, setNota }) {
     };
   }, []);
 
-  // MEMORIZAMOS LA BARRA PARA NO PERDER EL FOCO DEL TECLADO
+  // MEMORIZAMOS LA BARRA Y AGREGAMOS LAS NUEVAS HERRAMIENTAS
   const modules = useMemo(() => ({
     toolbar: {
       container: [
+        [{ 'font': [] }, { 'size': ['small', false, 'large', 'huge'] }], // Tipos y Tamaños de Letra
+        [{ 'color': [] }, { 'background': [] }], // Color de texto y resaltado
         [{ 'header': [1, 2, false] }],
         ['bold', 'italic', 'underline', 'strike'],
-        [{ 'align': [] }],
+        [{ 'align': [] }], // Alineaciones y Justificado
         [{ 'list': 'ordered'}, { 'list': 'bullet' }],
         ['link', 'image', 'video'], 
-        ['clean']
+        ['clean'] // Botón de limpiar formato
       ],
       handlers: {
         image: imageHandler // Le decimos a Quill que use nuestra función
