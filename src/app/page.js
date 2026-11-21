@@ -21,13 +21,13 @@ const limpiarCategoria = (cat) => {
    ===================================================================== */
 const SectionHeader = ({ titulo, seccion }) => (
   <div className="flex items-center justify-between mb-8 border-b border-gray-800 pb-4">
-    <Link href={`/?seccion=${seccion}`} className="flex items-center gap-4 group cursor-pointer">
+    <Link href={`/?seccion=${seccion}`} prefetch={false} className="flex items-center gap-4 group cursor-pointer">
       <span className="h-6 w-2 bg-lime-500 group-hover:scale-y-125 transition-transform duration-300"></span>
       <h3 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight group-hover:text-lime-400 transition-colors">
         {titulo}
       </h3>
     </Link>
-    <Link href={`/?seccion=${seccion}`} className="text-xs font-bold text-gray-500 hover:text-lime-400 uppercase tracking-widest transition-colors flex items-center gap-1 cursor-pointer">
+    <Link href={`/?seccion=${seccion}`} prefetch={false} className="text-xs font-bold text-gray-500 hover:text-lime-400 uppercase tracking-widest transition-colors flex items-center gap-1 cursor-pointer">
       Ver todas <span className="text-lg leading-none">→</span>
     </Link>
   </div>
@@ -40,11 +40,11 @@ const SeccionHero = ({ notaPrincipal }) => {
   if (!notaPrincipal) return null;
   return (
     <section>
-      <Link href={`/nota/${notaPrincipal.id}`} className="group block relative overflow-hidden bg-gray-900 border border-gray-800 rounded-xl">
+      <Link href={`/nota/${notaPrincipal.id}`} prefetch={false} className="group block relative overflow-hidden bg-gray-900 border border-gray-800 rounded-xl">
         <div className="aspect-video w-full overflow-hidden">
            <img src={notaPrincipal.imagen} alt={notaPrincipal.titulo} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-6 md:p-12">
+        <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-6 md:p-12">
            <span className="self-start bg-lime-500 text-black text-xs font-black uppercase tracking-widest px-3 py-1 rounded shadow-lg mb-4">
              {limpiarCategoria(notaPrincipal.categoria)}
            </span>
@@ -68,7 +68,7 @@ const SeccionMusica = ({ notas }) => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {notas[0] && (
           <div className="lg:col-span-8">
-            <Link href={`/nota/${notas[0].id}`} className="group flex flex-col h-full">
+            <Link href={`/nota/${notas[0].id}`} prefetch={false} className="group flex flex-col h-full">
               <div className="aspect-video w-full overflow-hidden bg-gray-900 rounded-xl mb-5 border border-gray-800">
                 <img src={notas[0].imagen} alt={notas[0].titulo} className="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-105 transition-all duration-700 ease-out" />
               </div>
@@ -85,7 +85,7 @@ const SeccionMusica = ({ notas }) => {
         {notas.length > 1 && (
           <div className="lg:col-span-4 flex flex-col gap-6 lg:border-l lg:border-gray-800 lg:pl-8">
             {notas.slice(1, 5).map(nota => (
-              <Link key={nota.id} href={`/nota/${nota.id}`} className="group flex gap-4 items-center">
+              <Link key={nota.id} href={`/nota/${nota.id}`} prefetch={false} className="group flex gap-4 items-center">
                 <div className="aspect-video w-32 shrink-0 overflow-hidden bg-gray-900 rounded-md border border-gray-800">
                   <img src={nota.imagen} alt={nota.titulo} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                 </div>
@@ -112,7 +112,7 @@ const SeccionCine = ({ notas }) => {
         <SectionHeader titulo="Cine" seccion="Cine" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {notas.map(nota => (
-            <Link key={nota.id} href={`/nota/${nota.id}`} className="group flex flex-col">
+            <Link key={nota.id} href={`/nota/${nota.id}`} prefetch={false} className="group flex flex-col">
               <div className="aspect-video w-full overflow-hidden bg-black rounded-xl mb-5 shadow-2xl border border-gray-800">
                 <img src={nota.imagen} alt={nota.titulo} className="w-full h-full object-cover brightness-75 group-hover:brightness-100 transition-all duration-700" />
               </div>
@@ -137,7 +137,7 @@ const SeccionTeatro = ({ notas }) => {
       <SectionHeader titulo="Teatro" seccion="Teatro" />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {notas.map(nota => (
-          <Link key={nota.id} href={`/nota/${nota.id}`} className="group flex flex-col items-center">
+          <Link key={nota.id} href={`/nota/${nota.id}`} prefetch={false} className="group flex flex-col items-center">
             <div className="aspect-square w-full max-w-64 overflow-hidden bg-gray-900 rounded-full mb-5 border-4 border-[#0a0a0c] group-hover:border-lime-500 transition-colors duration-500 shadow-2xl">
               <img src={nota.imagen} alt={nota.titulo} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" />
             </div>
@@ -161,9 +161,9 @@ const SeccionArte = ({ notas }) => {
       <SectionHeader titulo="Arte" seccion="Arte" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {notas.map((nota, idx) => (
-          <Link key={nota.id} href={`/nota/${nota.id}`} className={`group relative overflow-hidden rounded-xl bg-gray-900 border border-gray-800 shadow-xl ${idx === 0 ? 'md:col-span-2 aspect-video' : 'aspect-square md:aspect-video'}`}>
+          <Link key={nota.id} href={`/nota/${nota.id}`} prefetch={false} className={`group relative overflow-hidden rounded-xl bg-gray-900 border border-gray-800 shadow-xl ${idx === 0 ? 'md:col-span-2 aspect-video' : 'aspect-square md:aspect-video'}`}>
             <img src={nota.imagen} alt={nota.titulo} className="w-full h-full object-cover brightness-75 group-hover:brightness-100 group-hover:scale-105 transition-all duration-700 ease-out" />
-            <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-10 bg-gradient-to-t from-black via-black/40 to-transparent">
+            <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-10 bg-linear-to-t from-black via-black/40 to-transparent">
               <span className="self-start bg-black/60 backdrop-blur-sm text-lime-500 border border-lime-500 font-bold uppercase text-xs tracking-widest px-3 py-1 rounded-full mb-3 shadow-lg">
                 {limpiarCategoria(nota.categoria)}
               </span>
@@ -185,9 +185,9 @@ const SeccionDanza = ({ notas }) => {
       <SectionHeader titulo="Danza" seccion="Danza" />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {notas.map(nota => (
-          <Link key={nota.id} href={`/nota/${nota.id}`} className="group relative h-96 overflow-hidden rounded-xl bg-gray-900 border border-gray-800">
+          <Link key={nota.id} href={`/nota/${nota.id}`} prefetch={false} className="group relative h-96 overflow-hidden rounded-xl bg-gray-900 border border-gray-800">
              <img src={nota.imagen} alt={nota.titulo} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 brightness-75 group-hover:brightness-100" />
-             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent flex flex-col justify-end p-6">
+             <div className="absolute inset-0 bg-linear-to-t from-black via-black/50 to-transparent flex flex-col justify-end p-6">
                 <span className="text-lime-500 font-bold uppercase text-xs tracking-widest mb-2 border-l-2 border-lime-500 pl-2 block">{limpiarCategoria(nota.categoria)}</span>
                 <h4 className="font-bold text-white text-xl leading-snug group-hover:text-lime-400 transition-colors">{nota.titulo}</h4>
              </div>
@@ -205,7 +205,7 @@ const SeccionCultura = ({ notas }) => {
       <SectionHeader titulo="Cultura" seccion="Cultura" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {notas.map(nota => (
-          <Link key={nota.id} href={`/nota/${nota.id}`} className="group flex flex-col sm:flex-row gap-6 items-center bg-[#121216] p-4 md:p-6 border border-gray-800 rounded-xl hover:border-lime-500/50 transition-colors shadow-lg">
+          <Link key={nota.id} href={`/nota/${nota.id}`} prefetch={false} className="group flex flex-col sm:flex-row gap-6 items-center bg-[#121216] p-4 md:p-6 border border-gray-800 rounded-xl hover:border-lime-500/50 transition-colors shadow-lg">
             <div className="aspect-video sm:aspect-square w-full sm:w-48 shrink-0 overflow-hidden rounded-lg bg-gray-900">
               <img src={nota.imagen} alt={nota.titulo} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" />
             </div>
@@ -232,7 +232,7 @@ const SeccionMiscelaneo = ({ notas }) => {
       <SectionHeader titulo="Misceláneo" seccion="Misceláneo" />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {notas.map(nota => (
-          <Link key={nota.id} href={`/nota/${nota.id}`} className="group flex flex-col bg-[#121216] rounded-2xl overflow-hidden border border-gray-800 hover:border-lime-500/50 transition-colors shadow-lg">
+          <Link key={nota.id} href={`/nota/${nota.id}`} prefetch={false} className="group flex flex-col bg-[#121216] rounded-2xl overflow-hidden border border-gray-800 hover:border-lime-500/50 transition-colors shadow-lg">
             <div className="aspect-video w-full overflow-hidden bg-black">
               <img src={nota.imagen} alt={nota.titulo} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out opacity-80 group-hover:opacity-100" />
             </div>
@@ -256,9 +256,9 @@ const SeccionAgenda = ({ notas }) => {
       <SectionHeader titulo="Agenda" seccion="Agenda" />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {notas.map(nota => (
-          <Link key={nota.id} href={`/nota/${nota.id}`} className="group relative overflow-hidden rounded-xl bg-gray-900 h-80 w-full border border-gray-800 shadow-xl">
+          <Link key={nota.id} href={`/nota/${nota.id}`} prefetch={false} className="group relative overflow-hidden rounded-xl bg-gray-900 h-80 w-full border border-gray-800 shadow-xl">
             <img src={nota.imagen} alt={nota.titulo} className="w-full h-full object-cover brightness-50 group-hover:brightness-90 group-hover:scale-105 transition-all duration-700 ease-out" />
-            <div className="absolute inset-0 flex flex-col justify-end p-5 bg-gradient-to-t from-black via-black/40 to-transparent">
+            <div className="absolute inset-0 flex flex-col justify-end p-5 bg-linear-to-t from-black via-black/40 to-transparent">
               <span className="self-start bg-lime-500 text-black font-black uppercase text-[10px] tracking-widest px-2 py-1 rounded shadow-lg mb-3">
                 {limpiarCategoria(nota.categoria)}
               </span>
@@ -343,7 +343,7 @@ function FeedNoticias() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {notasAMostrar.map(nota => (
-               <Link key={nota.id} href={`/nota/${nota.id}`} className="group flex flex-col h-full bg-[#121216] border border-gray-800 rounded-xl overflow-hidden hover:border-lime-500/50 transition-colors">
+               <Link key={nota.id} href={`/nota/${nota.id}`} prefetch={false} className="group flex flex-col h-full bg-[#121216] border border-gray-800 rounded-xl overflow-hidden hover:border-lime-500/50 transition-colors">
                    <div className="aspect-video w-full overflow-hidden bg-gray-900 border-b border-gray-800">
                       <img src={nota.imagen} alt={nota.titulo} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
                    </div>

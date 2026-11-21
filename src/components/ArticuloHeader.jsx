@@ -18,7 +18,7 @@ const ArticuloHeader = ({ nota }) => {
 
   return (
     <header className="mb-12">
-      <Link href="/" className="inline-flex text-lime-500 hover:text-white transition-colors text-sm font-bold uppercase tracking-widest items-center gap-2 mb-8 bg-[#16161a] px-4 py-2 rounded-full border border-gray-800 hover:border-lime-500">
+      <Link href="/" prefetch={false} className="inline-flex text-lime-500 hover:text-white transition-colors text-sm font-bold uppercase tracking-widest items-center gap-2 mb-8 bg-[#16161a] px-4 py-2 rounded-full border border-gray-800 hover:border-lime-500">
         ← Volver al inicio
       </Link>
       
@@ -42,7 +42,7 @@ const ArticuloHeader = ({ nota }) => {
            {listaAutores.map((nombreAutor, index) => {
               const infoColab = colaboradores.find(c => c.nombre === nombreAutor);
               return (
-                <Link key={`autor-${index}`} href={`/crew#${infoColab ? infoColab.id : 'staff'}`} className="flex items-center gap-2 group cursor-pointer">
+                <Link key={`autor-${index}`} href={`/crew#${infoColab ? infoColab.id : 'staff'}`} prefetch={false} className="flex items-center gap-2 group cursor-pointer">
                    {infoColab ? (
                      <img src={infoColab.foto} alt={infoColab.nombre} className="w-7 h-7 rounded-full object-cover border border-gray-700 group-hover:border-lime-500 transition-colors" />
                    ) : (
@@ -60,7 +60,7 @@ const ArticuloHeader = ({ nota }) => {
            {listaFotografos.map((nombreFoto, index) => {
               const infoColab = colaboradores.find(c => c.nombre === nombreFoto);
               return (
-                <Link key={`foto-${index}`} href={`/crew#${infoColab ? infoColab.id : 'staff'}`} className="flex items-center gap-2 group cursor-pointer">
+                <Link key={`foto-${index}`} href={`/crew#${infoColab ? infoColab.id : 'staff'}`} prefetch={false} className="flex items-center gap-2 group cursor-pointer">
                    {infoColab ? (
                      <img src={infoColab.foto} alt={infoColab.nombre} className="w-7 h-7 rounded-full object-cover border border-gray-700 group-hover:border-lime-500 transition-colors" />
                    ) : (

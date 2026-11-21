@@ -29,15 +29,15 @@ function Footer() {
             En Notirockets Hablamos De
           </h4>
           <div className="grid grid-cols-2 gap-2 text-xs uppercase font-bold tracking-wider">
-            <Link href="/" className="hover:text-lime-400 transition-colors">Inicio</Link>
-            <Link href="/?seccion=Música" className="hover:text-lime-400 transition-colors">Música</Link>
-            <Link href="/?seccion=Cine" className="hover:text-lime-400 transition-colors">Cine</Link>
-            <Link href="/?seccion=Teatro" className="hover:text-lime-400 transition-colors">Teatro</Link>
-            <Link href="/?seccion=Arte" className="hover:text-lime-400 transition-colors">Arte</Link>
-            <Link href="/?seccion=Danza" className="hover:text-lime-400 transition-colors">Danza</Link>
-            <Link href="/?seccion=Cultura" className="hover:text-lime-400 transition-colors">Cultura</Link>
-            <Link href="/?seccion=Misceláneo" className="hover:text-lime-400 transition-colors">Misceláneo</Link>
-            <Link href="/?seccion=Agenda" className="hover:text-lime-400 transition-colors">Agenda</Link>
+            <Link href="/" prefetch={false} className="hover:text-lime-400 transition-colors">Inicio</Link>
+            <Link href="/?seccion=Música" prefetch={false} className="hover:text-lime-400 transition-colors">Música</Link>
+            <Link href="/?seccion=Cine" prefetch={false} className="hover:text-lime-400 transition-colors">Cine</Link>
+            <Link href="/?seccion=Teatro" prefetch={false} className="hover:text-lime-400 transition-colors">Teatro</Link>
+            <Link href="/?seccion=Arte" prefetch={false} className="hover:text-lime-400 transition-colors">Arte</Link>
+            <Link href="/?seccion=Danza" prefetch={false} className="hover:text-lime-400 transition-colors">Danza</Link>
+            <Link href="/?seccion=Cultura" prefetch={false} className="hover:text-lime-400 transition-colors">Cultura</Link>
+            <Link href="/?seccion=Misceláneo" prefetch={false} className="hover:text-lime-400 transition-colors">Misceláneo</Link>
+            <Link href="/?seccion=Agenda" prefetch={false} className="hover:text-lime-400 transition-colors">Agenda</Link>
           </div>
         </div>
 
@@ -47,7 +47,7 @@ function Footer() {
             <span className="h-3 w-1 bg-lime-500 rounded"></span>
             El Crew Notirockets
           </h4>
-          <Link href="/crew" className="inline-block mt-1 bg-[#121216] border border-gray-700 hover:border-lime-500 text-white hover:text-lime-400 px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-widest transition-all w-max shadow-lg">
+          <Link href="/crew" prefetch={false} className="inline-block mt-1 bg-[#121216] border border-gray-700 hover:border-lime-500 text-white hover:text-lime-400 px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-widest transition-all w-max shadow-lg">
             Conoce al Crew 🚀
           </Link>
         </div>
